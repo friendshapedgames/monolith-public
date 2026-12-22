@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <!-- Steam platform: lobbies, persona names, avatars and a transport over SteamNetworkingMessages -->
+    <PropertyGroup>
+        <TargetFramework>net8.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+        <WarningsAsErrors>nullable</WarningsAsErrors>
+        <Company>Friend Shaped Games</Company>
+        <Product>Friend Shaped Games Multiplayer Steam Platform</Product>
+        <!-- Our own Steamworks.NET build (see Packages/SteamworksStandalone) -->
+        <RestoreAdditionalProjectSources>$(MSBuildThisFileDirectory)..\SteamworksStandalone\nupkg</RestoreAdditionalProjectSources>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Steamworks.NET.Standalone" Version="2025.165.0.2"/>
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="$(FriendShapedMultiplayerDir)FriendShapedMultiplayer.csproj"/>
+    </ItemGroup>
+
+</Project>

@@ -19,6 +19,14 @@ public class NavigationSystem
         _shouldLog = shouldLog;
     }
 
+    /// <summary>
+    ///     A navigation system that never logs. [Relay] needs this: when a node relaying a NavigationSystem has no
+    ///     provider above it, RelayFallback hands it a throwaway one made with this constructor.
+    /// </summary>
+    public NavigationSystem() : this(new BoolProvider(false))
+    {
+    }
+
     public NavigationMode CurrentNavigationMode { get; private set; }
     public FocusState FocusState { get; } = new();
 

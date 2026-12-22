@@ -1,4 +1,6 @@
 using System.Text;
+using System.Xml;
+using System.Xml.Linq;
 using ControlRoomLib.Core;
 using ControlRoomLib.Missions;
 using ControlRoomLib.Programs;
@@ -14,6 +16,11 @@ public class NewProject : Mission
 
     public override async Task Run()
     {
+        if (Platform.IsRepl)
+        {
+            throw new MissionFailedException($"Cannot run {nameof(NewProject)} in REPL mode");
+        }
+        
         var newAssemblyName = PositionalArgs.Get(0, "Assembly Name").ParseAsString();
         var dataAssemblyName = newAssemblyName + "Data";
 
@@ -29,6 +36,16 @@ public class NewProject : Mission
         {
             var content = await copyToRootFiles.ReadFileAsync(path);
             await projectDirectory.WriteToFileAsync(path, content.Replace("DATA_ASSEMBLY", dataAssemblyName));
+        }
+
+        // Pulled in-process rather than via `module pull`, because that mission builds Data/<Game>Data first, which
+        // doesn't exist yet. The CopyToRoot files reference module scenes, so this has to happen before Godot opens.
+        foreach (var moduleFolder in Directory.GetDirectories(Module.TemplateModulesFolder))
+        {
+            var moduleName = Path.GetFileName(moduleFolder);
+            var moduleCopy = Module.CreateCopy(moduleName, newAssemblyName);
+            moduleCopy.Apply(moduleCopy.PlanPull(false));
+            await OutPipe.LogMessage($"Pulled module {moduleName}");
         }
 
         var defaultAssetsFiles = ControlRoomConstants.WorkingDirectoryFiles.GetDirectory("Templates/Godot/DefaultAssets");
@@ -68,6 +85,9 @@ public class NewProject : Mission
             throw new MissionFailedException($"Could not find {newAssemblyName}.csproj");
         }
 
+        // The CopyToRoot files use [Relay], which comes from the FriendShapedGenerators source generator
+        EnableFriendShapedGenerators(Path.Join(newAssemblyName, $"{newAssemblyName}.csproj"));
+
         var gameDotnet = new ProgramDotnet(newAssemblyName);
 
         await AddReference(gameDotnet, "../Packages/ExTween/ExTween.csproj");
@@ -101,9 +121,33 @@ public class NewProject : Mission
 
         var controlRoom = new ProgramControlRoom(".");
 
+        // This will involve loading a new data assembly so we want a separate ControlRoom instance rather than running a mission locally
+        // I'm not sure what happens if we load multiple data assemblies, probably not the right thing.
         await controlRoom.RunMission<ConfigManagement>($"catalogue", $"--gamedirectory={newAssemblyName}");
 
         await godot.Run("--editor");
+    }
+
+    /// <summary>
+    ///     Adds &lt;UseFriendShapedGenerators&gt;true&lt;/UseFriendShapedGenerators&gt; to the csproj's first
+    ///     PropertyGroup. Directory.Build.targets turns that into an analyzer reference to FriendShapedGenerators.
+    /// </summary>
+    /// <param name="csprojPath">The game's csproj, as Godot created it.</param>
+    private static void EnableFriendShapedGenerators(string csprojPath)
+    {
+        var csproj = XDocument.Load(csprojPath);
+        var propertyGroup = csproj.Root?.Element("PropertyGroup");
+        if (propertyGroup == null)
+        {
+            throw new MissionFailedException($"{csprojPath} has no PropertyGroup to turn the generators on in");
+        }
+
+        propertyGroup.Add(new XElement("UseFriendShapedGenerators", "true"));
+
+        // No <?xml ?> line, so the file still looks like the one Godot wrote
+        var writerSettings = new XmlWriterSettings { OmitXmlDeclaration = true, Indent = true };
+        using var writer = XmlWriter.Create(csprojPath, writerSettings);
+        csproj.Save(writer);
     }
 
     private static async Task AddReference(ProgramDotnet dotnet, string pathToCsproj)

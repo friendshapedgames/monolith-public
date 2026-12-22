@@ -1,4 +1,5 @@
 ﻿using ExTween;
+using ExTween.Core;
 using Godot;
 using SecretPlanGodot.Extensions;
 

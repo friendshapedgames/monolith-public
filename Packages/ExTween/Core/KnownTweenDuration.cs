@@ -1,6 +1,4 @@
-﻿using ExTween.Core;
-
-namespace ExTween;
+﻿namespace ExTween.Core;
 
 public readonly struct KnownTweenDuration : ITweenDuration
 {

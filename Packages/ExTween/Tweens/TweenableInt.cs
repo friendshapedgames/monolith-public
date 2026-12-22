@@ -1,4 +1,6 @@
-﻿namespace ExTween;
+﻿using ExTween.Core;
+
+namespace ExTween.Tweens;
 
 public class TweenableInt : Tweenable<int>
 {

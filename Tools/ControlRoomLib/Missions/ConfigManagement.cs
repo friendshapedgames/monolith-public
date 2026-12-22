@@ -78,11 +78,16 @@ public class ConfigManagement : Mission
 
     private async Task WriteConfigCatalogue()
     {
-        await SetupConfigServer(MissionVariables.GameDirectoryFiles());
+        await WriteConfigCatalogueStatic(MissionVariables.GameDirectoryFiles(), DataAssemblyName());
+    }
+
+    public static async Task WriteConfigCatalogueStatic(IFileSystem files, string dataAssemblyName)
+    {
+        await SetupConfigServer(files);
 
         // Get the data assembly (eg: ./Data/BirdGameData)
-        var dataProjectFiles = new RealFileSystem(Path.Join("Data", DataAssemblyName()));
-        var gameDirectoryFiles = MissionVariables.GameDirectoryFiles();
+        var dataProjectFiles = new RealFileSystem(Path.Join("Data", dataAssemblyName));
+        var gameDirectoryFiles = files;
         ConfigServer.Instance.WriteCatalogue(dataProjectFiles, gameDirectoryFiles);
     }
 

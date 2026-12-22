@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Steamworks.NET as a NuGet package laid out the way .NET expects (lib/ + runtimes/<rid>/lib + runtimes/<rid>/native).
+    Because the native steam_api libs are proper NuGet native assets, they land in the consumer's deps.json, which is
+    what Godot's assembly loader uses to resolve native libraries.
+
+    The official Steamworks.NET NuGet package ships no native libs, stops at 2024.8.0, and (like the release zip) has
+    no Apple Silicon build of the managed wrapper.
+
+    Don't edit Steamworks/ or Version by hand: run the ControlRoom mission `packsteamworks`. It finds the newest upstream
+    release tag, builds every managed wrapper from upstream source, copies the native libs from that tag, stages them
+    in Steamworks/ in package layout, bumps Version and packs into nupkg/.
+  -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <PackageId>Steamworks.NET.Standalone</PackageId>
+    <Version>2025.165.0.2</Version>
+    <Description>Steamworks.NET built from source for every platform (including Apple Silicon), with native steam_api libraries as NuGet runtime assets.</Description>
+    <Authors>Riley Labrecque (Steamworks.NET), Valve (steam_api)</Authors>
+
+    <IncludeBuildOutput>false</IncludeBuildOutput>
+    <!-- No real code here: the package only carries prebuilt binaries -->
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <SuppressDependenciesWhenPacking>true</SuppressDependenciesWhenPacking>
+    <NoWarn>$(NoWarn);NU5100;NU5128</NoWarn>
+
+    <PackageOutputPath>$(MSBuildThisFileDirectory)nupkg\</PackageOutputPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Steamworks/ is already in package layout, so pack it as-is -->
+    <None Pack="true" Include="$(MSBuildThisFileDirectory)Steamworks\**\*" PackagePath="/" />
+  </ItemGroup>
+
+  <!-- Steamworks/ is gitignored and only exists after running the mission; don't silently pack an empty package -->
+  <Target Name="RequireStagedSteamworks" BeforeTargets="GenerateNuspec">
+    <Error Condition="!Exists('$(MSBuildThisFileDirectory)Steamworks\lib\netstandard2.1\Steamworks.NET.dll')"
+           Text="Packages/SteamworksStandalone/Steamworks/ is not staged. Run the ControlRoom mission `packsteamworks` instead of packing by hand." />
+  </Target>
+</Project>

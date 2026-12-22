@@ -59,9 +59,14 @@ public readonly record struct SerializedInputEvent
         };
     }
 
+    /// <summary>
+    ///     Builds a Godot event for the InputMap. The event matches input from every device: Godot's default is
+    ///     device 0, which would only match the first connected controller (e.g. the Steam Deck's built-in
+    ///     controls, so an external pad couldn't move the player).
+    /// </summary>
     public InputEvent? DeserializeToEvent()
     {
-        return Type switch
+        InputEvent? inputEvent = Type switch
         {
             SerializedInputEventType.Key => new InputEventKey { PhysicalKeycode = PhysicalKeycode },
             SerializedInputEventType.MouseButton => new InputEventMouseButton { ButtonIndex = MouseButton },
@@ -72,7 +77,19 @@ public readonly record struct SerializedInputEvent
             },
             _ => null
         };
+
+        if (inputEvent != null)
+        {
+            inputEvent.Device = AllDevices;
+        }
+
+        return inputEvent;
     }
+
+    /// <summary>
+    ///     Godot's device id meaning "any device" (<c>InputMap.ALL_DEVICES</c> in the engine).
+    /// </summary>
+    private const int AllDevices = -1;
 
     public string HumanReadableString()
     {

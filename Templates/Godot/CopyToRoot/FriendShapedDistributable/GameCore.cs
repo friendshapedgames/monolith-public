@@ -1,9 +1,12 @@
 using System;
 using System.Collections.Generic;
+using BirdGame.Core;
 using BirdGame.UI;
 using DATA_ASSEMBLY.Distributable;
 using DATA_ASSEMBLY.DistributableConfig;
-using FriendShapedPlugin;
+using FriendShaped.Modules.Debugging;
+using FriendShaped.Modules.Popups;
+using FriendShaped.Modules.SceneManagement;
 using Godot;
 using SecretPlan.Generated;
 using SecretPlanCore.Configuration;
@@ -12,9 +15,8 @@ using SecretPlanGodot.Core;
 using SecretPlanGodot.Navigation;
 using SecretPlanGodot.Serialization;
 using SecretPlanGodot.Testing;
-using ClientIdDisplay = FriendShapedPlugin.ClientIdDisplay;
-using ConfirmModal = FriendShapedPlugin.ConfirmModal;
-
+using ClientIdDisplay = FriendShaped.Modules.Debugging.ClientIdDisplay;
+using ConfirmModal = FriendShaped.Modules.Popups.ConfirmModal;
 namespace FriendShapedDistributable;
 
 public partial class GameCore : Node, ICoreStateProvider
@@ -53,6 +55,11 @@ public partial class GameCore : Node, ICoreStateProvider
         LocalClient.Print("Running preload steps");
         ConfigServer.Instance.DoPreload();
         LocalClient.Print("Done with preload (some might be running in the background)");
+
+        // compile listed shaders / particle scenes now (offscreen) so they don't hitch the first time they're drawn in-game
+        ShaderWarmup.WarmupAll(this, [
+            // add .gdshader and particle .tscn paths here
+        ]);
 
 #if DEBUG
         foreach (var assembly in AppDomain.CurrentDomain.GetAssemblies())
@@ -153,7 +160,7 @@ public partial class GameCore : Node, ICoreStateProvider
     private void SaveDataActionData(Action<SaveFile> action, LocalizationTableIds message)
     {
         CoreState.PopupManager.OpenPopup(_confirmModal, null, null).Initialize(
-            CoreState.TranslatedFromId(message), false,
+            LocalizationServer.Instance.TranslateWithCurrentLocale(message), false,
             () => { action(CoreState.SerializedState.SaveFile); });
     }
 
@@ -174,6 +181,14 @@ public partial class GameCore : Node, ICoreStateProvider
 
     private void OnSettingChanged(string settingName)
     {
+        var settings = CoreState.SerializedState.Settings;
+
+        switch (settingName)
+        {
+            case nameof(Settings.Locale):
+                LocalizationServer.CurrentLocale = settings.Locale;
+                break;
+        }
     }
 
     private void OnWindowFocusChanged()

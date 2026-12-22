@@ -1,4 +1,5 @@
 ﻿using System.Text;
+using System.Text.RegularExpressions;
 using ControlRoomLib.BaseMissions;
 using ControlRoomLib.Core;
 
@@ -22,45 +23,85 @@ public class ProgramSteamCmd : ExternalProgramFromShortcut
         await Run($"+login {Platform.Shortcut("steam_username")} +run_app_build {pathToVdf} +quit");
     }
 
-    public static string GenerateBuildVdf(SteamUploadSku uploadSku, string contentRoot, string description)
+    /// <summary>
+    ///     Downloads several workshop items in one steamcmd session and reports where each successful one landed.
+    ///     Items missing from the result failed (steamcmd times out on some large items; a later run retries them).
+    /// </summary>
+    /// <param name="appId">App the items belong to.</param>
+    /// <param name="publishedFileIds">Items to download.</param>
+    /// <param name="installDirectory">Absolute path passed to +force_install_dir.</param>
+    public async Task<Dictionary<ulong, string>> DownloadWorkshopItems(uint appId, IEnumerable<ulong> publishedFileIds,
+        string installDirectory)
     {
-        var table = new VdfRoot("AppBuild")
+        var arguments = new StringBuilder();
+        arguments.Append($"+force_install_dir {WrapInQuotes(installDirectory)} ");
+        arguments.Append($"+login {Platform.Shortcut("steam_username")} ");
+        foreach (var id in publishedFileIds)
         {
-            Content =
+            arguments.Append($"+workshop_download_item {appId} {id} ");
+        }
+
+        arguments.Append("+quit");
+
+        var output = await RunAndGetOutput(arguments.ToString());
+
+        var result = new Dictionary<ulong, string>();
+        foreach (Match match in Regex.Matches(output, "Success\\. Downloaded item (\\d+) to \"([^\"]+)\""))
+        {
+            result[ulong.Parse(match.Groups[1].Value)] = match.Groups[2].Value;
+        }
+
+        if (result.Count == 0 && (output.Contains("Login Failure", StringComparison.OrdinalIgnoreCase) ||
+                                  !output.Contains("Waiting for user info...OK", StringComparison.Ordinal)))
+        {
+            throw new MissionFailedException(
+                "steamcmd doesn't seem to have logged in. Run steamcmd by hand once (`+login <steam_username>`) so it caches your credentials and Steam Guard, then try again.");
+        }
+
+        return result;
+    }
+
+    /// <summary>
+    ///     Generates a single app build containing every given depot, so Steam produces one BuildID with all of them.
+    /// </summary>
+    public static string GenerateBuildVdf(long appId, IEnumerable<SteamDepotUpload> depots, string description)
+    {
+        var depotsTable = new VdfValueTable();
+        foreach (var depot in depots)
+        {
+            var relativePath = Path.GetRelativePath(Environment.CurrentDirectory, depot.ContentPath.FullName);
+            
+            depotsTable.AddKeyValuePair(depot.DepotId.ToString(), new VdfValueTable
             {
-                { "AppID", uploadSku.AppId.ToString() },
-                { "Desc", description },
-                { "ContentRoot", contentRoot }, // content, relative to the location of the VDF
-                { "SetLive", ControlRoomConstants.TestInternalSteamBranch },
-                { "BuildOutput", "../steamcmd_output" },
+                Content =
                 {
-                    "Depots", new VdfValueTable
                     {
-                        Content =
+                        "FileMapping",
+                        new VdfValueTable
                         {
+                            Content =
                             {
-                                uploadSku.DepotId.ToString(), new VdfValueTable
-                                {
-                                    Content =
-                                    {
-                                        {
-                                            "FileMapping",
-                                            new VdfValueTable
-                                            {
-                                                Content =
-                                                {
-                                                    { "LocalPath", "*" },
-                                                    { "DepotPath", "." },
-                                                    { "recursive", "1" }
-                                                }
-                                            }
-                                        }
-                                    }
-                                }
+                                { "LocalPath", Path.Join(relativePath, "*") },
+                                { "DepotPath", depot.InstallPath ?? "." },
+                                { "recursive", "1" }
                             }
                         }
                     }
                 }
+            });
+        }
+
+        var table = new VdfRoot("AppBuild")
+        {
+            Content =
+            {
+                // shouldn't technically matter because all of the other paths are absolute
+                { "ContentRoot", Environment.CurrentDirectory },
+                { "AppID", appId.ToString() },
+                { "Desc", description },
+                { "SetLive", ControlRoomConstants.TestInternalSteamBranch },
+                { "BuildOutput", "../steamcmd_output" },
+                { "Depots", depotsTable }
             }
         };
         return table.Generate();
@@ -144,7 +185,7 @@ public class ProgramSteamCmd : ExternalProgramFromShortcut
                     stringBuilder.Append(' ');
                 }
             }
-            
+
             void IndentThenNewLine(string text)
             {
                 AppendIndent(currentIndent);

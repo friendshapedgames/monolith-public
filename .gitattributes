@@ -70,3 +70,6 @@
 *.scn filter=lfs diff=lfs merge=lfs -text
 *.lmbake filter=lfs diff=lfs merge=lfs -text
 *.exr filter=lfs diff=lfs merge=lfs -text
+
+# NuGet Packages
+*.nupkg filter=lfs diff=lfs merge=lfs -text

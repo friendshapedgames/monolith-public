@@ -1,6 +1,7 @@
 {
   "ids_to_slugs": {
     "1722153281": "game.name",
+    "1044290722": "popup.close",
     "2533307424": "settings.draw_distance",
     "504558648": "settings.general.allow_console",
     "2051687337": "settings.general.crouch_mode",

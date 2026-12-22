@@ -9,5 +9,6 @@
     <SecretPlanCoreDir>$(MSBuildThisFileDirectory)Packages/SecretPlanCore/</SecretPlanCoreDir>
     <ExTweenDir>$(MSBuildThisFileDirectory)Packages/ExTween/</ExTweenDir>
     <FriendShapedGeneratorsDir>$(MSBuildThisFileDirectory)Packages/FriendShapedGenerators/</FriendShapedGeneratorsDir>
+    <FriendShapedMultiplayerDir>$(MSBuildThisFileDirectory)Packages/FriendShapedMultiplayer/</FriendShapedMultiplayerDir>
   </PropertyGroup>
 </Project>

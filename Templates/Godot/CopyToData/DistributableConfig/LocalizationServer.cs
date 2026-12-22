@@ -56,6 +56,29 @@ public class LocalizationServer
 
     public static LocalizationServer Instance { get; private set; } = new();
 
+    /// <summary>
+    ///     The locale the game is currently displayed in. GameCore sets this whenever the Locale setting changes;
+    ///     Settings stays the source of truth. Static so that <see cref="Clear" /> doesn't reset it.
+    /// </summary>
+    public static LocaleEnum CurrentLocale
+    {
+        get => _currentLocale;
+        set
+        {
+            if (_currentLocale == value)
+            {
+                return;
+            }
+
+            _currentLocale = value;
+            LocaleChanged?.Invoke();
+        }
+    }
+
+    private static LocaleEnum _currentLocale = LocaleEnum.English;
+
+    public static event Action? LocaleChanged;
+
     public LocaleEnum FallbackLocale { get; }
 
     public IEnumerable<LocaleEnum> AvailableLocales(bool includeDebug)
@@ -110,6 +133,22 @@ public class LocalizationServer
     public TranslatedString Translated(string slug, LocaleEnum locale, params object[] templateArguments)
     {
         return Instance.GetTranslatedStringFromId(GetReferenceFromSlug(slug).Id, locale, templateArguments);
+    }
+
+    public TranslatedString TranslateWithCurrentLocale(LocalizationTableIds tableId, params object[] templateArguments)
+    {
+        return TranslatedFromId(tableId, CurrentLocale, templateArguments);
+    }
+
+    public TranslatedString TranslateWithCurrentLocale(LocalizedStringReference localeStringReference,
+        params object[] templateArguments)
+    {
+        return TranslatedFromStringReference(localeStringReference, CurrentLocale, templateArguments);
+    }
+
+    public TranslatedString TranslateWithCurrentLocale(string slug, params object[] templateArguments)
+    {
+        return Translated(slug, CurrentLocale, templateArguments);
     }
 
     public TranslatedString GetTranslatedStringFromId(uint id, LocaleEnum locale, params object?[] templateArguments)

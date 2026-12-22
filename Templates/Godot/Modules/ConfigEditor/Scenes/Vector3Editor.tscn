@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://c1n2nlbciott0"]
+
+[ext_resource type="Script" uid="uid://dpbi8ln3o3op3" path="res://modules/ConfigEditor/Vector3Editor.cs" id="1_6b0un"]
+[ext_resource type="PackedScene" uid="uid://bkbxvk8oj48a1" path="res://modules/ConfigEditor/Scenes/NumberFieldEditor.tscn" id="2_44xx5"]
+[ext_resource type="Script" uid="uid://kq0i25emiqpg" path="res://modules/ConfigEditor/DragSlider.cs" id="3_504gm"]
+
+[node name="VectorEditor" type="HBoxContainer" unique_id=539088552]
+offset_right = 563.0
+offset_bottom = 56.0
+size_flags_horizontal = 3
+script = ExtResource("1_6b0un")
+
+[node name="X" parent="." unique_id=494163593 instance=ExtResource("2_44xx5")]
+layout_mode = 2
+
+[node name="Y" parent="." unique_id=1784920262 instance=ExtResource("2_44xx5")]
+layout_mode = 2
+
+[node name="Z" parent="." unique_id=1809750737 instance=ExtResource("2_44xx5")]
+layout_mode = 2
+
+[node name="Slider" type="ColorRect" parent="." unique_id=68821729]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+color = Color(0.14767182, 0.14767179, 0.14767179, 1)
+script = ExtResource("3_504gm")
+_sensitivity = 0.001

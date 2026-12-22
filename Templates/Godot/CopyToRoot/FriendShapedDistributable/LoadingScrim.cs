@@ -1,22 +1,20 @@
 ﻿using System;
 using ExTween;
 using FriendShapedDistributable;
-using FriendShapedPlugin;
 using Godot;
 using SecretPlanGodot.Core;
 using SecretPlanGodot.Tweenables;
 
 namespace BirdGame.UI;
 
+[Relay<ICoreStateProvider>]
 public partial class LoadingScrim : Control
 {
     public const float LongLoadTimeDuration = 10f;
     private bool _hasAppearedOnce;
     private bool _hasWarnedAboutLongLoad;
-    private readonly ParentCore _parentCore = new();
     private bool _shouldBeVisible;
     private float _visibleTimer;
-    private CoreState CoreState => _parentCore.State(this);
 
     public bool ShouldBeHidden { get; set; }
 

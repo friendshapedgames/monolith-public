@@ -6,6 +6,12 @@ namespace SecretPlanCore.Core;
 public static class Hashing
 {
     /// <summary>
+    ///     We CANNOT use lowercase letters here because we force everything to uppercase when we parse. (it also doesn't make
+    ///     it much shorter)
+    /// </summary>
+    private const string LobbyCodeVocabulary = "ABCDEFGHIJKLMNOPQRSTUVWXYZ123456789";
+
+    /// <summary>
     ///     Adapted from https://gist.github.com/badboy/6267743
     /// </summary>
     public static ulong Hash64(ulong key)
@@ -109,25 +115,87 @@ public static class Hashing
 
         return hash;
     }
-        public static string HashStringToColor(string input)
+
+    public static string HashStringToColor(string input)
+    {
+        using var md5 = MD5.Create();
+        var hash = md5.ComputeHash(Encoding.UTF8.GetBytes(input));
+
+        var r = hash[0];
+        var g = hash[1];
+        var b = hash[2];
+
+        const double minBrightness = 0.5;
+        var brightness = (0.299 * r + 0.587 * g + 0.114 * b) / 255.0;
+        if (brightness < minBrightness)
         {
-            using var md5 = MD5.Create();
-            var hash = md5.ComputeHash(Encoding.UTF8.GetBytes(input));
-    
-            var r = hash[0];
-            var g = hash[1];
-            var b = hash[2];
-    
-            const double minBrightness = 0.5;
-            var brightness = (0.299 * r + 0.587 * g + 0.114 * b) / 255.0;
-            if (brightness < minBrightness)
-            {
-                var factor = minBrightness / brightness;
-                r = (byte)Math.Min(255, r * factor);
-                g = (byte)Math.Min(255, g * factor);
-                b = (byte)Math.Min(255, b * factor);
-            }
-    
-            return $"#{r:X2}{g:X2}{b:X2}";
+            var factor = minBrightness / brightness;
+            r = (byte)Math.Min(255, r * factor);
+            g = (byte)Math.Min(255, g * factor);
+            b = (byte)Math.Min(255, b * factor);
         }
+
+        return $"#{r:X2}{g:X2}{b:X2}";
+    }
+
+    public static string EncodeLobbyCode(ulong value)
+    {
+        if (string.IsNullOrEmpty(LobbyCodeVocabulary))
+        {
+            throw new ArgumentException("Vocabulary cannot be null or empty.", nameof(LobbyCodeVocabulary));
+        }
+
+        // Zero lobby
+        if (value == 0)
+        {
+            return LobbyCodeVocabulary[0].ToString();
+        }
+
+        value = Hash64(value);
+
+        Span<char> buffer = stackalloc char[32];
+        var pos = buffer.Length;
+
+        var vocabLength = (ulong)LobbyCodeVocabulary.Length;
+        while (value > 0)
+        {
+            var remainder = value % vocabLength;
+            value /= vocabLength;
+            buffer[--pos] = LobbyCodeVocabulary[(int)remainder];
+        }
+
+        return new string(buffer[pos..]);
+    }
+
+    public static ulong? DecodeLobbyCode(string lobbyCode)
+    {
+        if (string.IsNullOrEmpty(lobbyCode))
+        {
+            return null;
+        }
+
+        var vocabLength = LobbyCodeVocabulary.Length;
+
+        var lookup = new Dictionary<char, int>(vocabLength);
+        for (var i = 0; i < vocabLength; i++)
+        {
+            lookup[LobbyCodeVocabulary[i]] = i;
+        }
+
+        ulong result = 0;
+        foreach (var character in lobbyCode)
+        {
+            if (!lookup.TryGetValue(character, out var digit))
+            {
+                return null;
+            }
+
+            checked
+            {
+                result = result * (ulong)vocabLength + (ulong)digit;
+            }
+        }
+
+        return InverseHash64(result);
+    }
 }

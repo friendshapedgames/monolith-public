@@ -3,7 +3,9 @@
 // ReSharper disable once InconsistentNaming
 public class ProgramGodot_4_5_0_Mono : ProgramGodot
 {
-    public ProgramGodot_4_5_0_Mono(string? workingDirectory = null) : base("godot4.5.0-mono", workingDirectory)
+    public static readonly GodotEditorVersion EditorVersion = new("4.5.0", "4.5-stable");
+
+    public ProgramGodot_4_5_0_Mono(string? workingDirectory = null) : base(EditorVersion.ShortcutName, workingDirectory)
     {
     }
 }

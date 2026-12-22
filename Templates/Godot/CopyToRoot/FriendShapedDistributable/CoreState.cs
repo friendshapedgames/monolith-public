@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Text;
 using DATA_ASSEMBLY.Distributable;
 using DATA_ASSEMBLY.DistributableConfig;
-using FriendShapedPlugin;
+using FriendShaped.Modules.Popups;
 using Godot;
 using SecretPlan.Generated;
 using SecretPlanCore.Core;
@@ -94,23 +94,6 @@ public class CoreState
     public void OpenSaveData()
     {
         GodotUtilities.ShellOpen(ProjectSettings.GlobalizePath("user://"));
-    }
-
-    public TranslatedString TranslatedFromId(LocalizationTableIds id, params object[] templateArguments)
-    {
-        return LocalizationServer.Instance.GetReferenceFromId((uint)id)
-            .Translated(SerializedState.Settings.Locale, templateArguments);
-    }
-
-    public TranslatedString Translated(string slug, params object[] templateArguments)
-    {
-        return SerializationConstants.Translated(slug, SerializedState.Settings.Locale, templateArguments);
-    }
-
-    public TranslatedString TranslatedFromReference(LocalizedStringReference reference,
-        params object[] templateArguments)
-    {
-        return reference.Translated(SerializedState.Settings.Locale, templateArguments);
     }
 
     public void LoadScene(CachedPackedScene<Node> cachedPackedScene, Action<Node>? action = null)

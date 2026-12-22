@@ -10,19 +10,21 @@ public class VirtualRepo
     public readonly ProgramGit Git;
     private string? _repoUrl;
     private readonly string _localPathWithinSandbox;
+    private readonly string _defaultBranch;
 
-    private VirtualRepo(string? repoUrl, string localPathWithinSandbox)
+    private VirtualRepo(string? repoUrl, string localPathWithinSandbox, string defaultBranch)
     {
         _repoUrl = repoUrl;
+        _defaultBranch = defaultBranch;
         var workingDirectory = Path.Join(ControlRoomConstants.SandboxPath, localPathWithinSandbox);
         _localPathWithinSandbox = localPathWithinSandbox;
         Git = new ProgramGit(workingDirectory);
         Files = new RealFileSystem(workingDirectory);
     }
 
-    public static async Task<VirtualRepo> GetAndInitialize(string? repoUrl, string localPath)
+    public static async Task<VirtualRepo> GetAndInitialize(string? repoUrl, string localPath, string defaultBranch = "main")
     {
-        var repo = new VirtualRepo(repoUrl, localPath);
+        var repo = new VirtualRepo(repoUrl, localPath, defaultBranch);
         await repo.CloneOrReset();
         return repo;
     }
@@ -71,8 +73,8 @@ public class VirtualRepo
         await VirtualRepoLog("Attempting to abort any current state");
         await Git.ResetAndAbort();
 
-        await VirtualRepoLog("Checking out main");
-        await Git.CheckoutBranch("main");
+        await VirtualRepoLog($"Checking out {_defaultBranch}");
+        await Git.CheckoutBranch(_defaultBranch);
 
         await VirtualRepoLog("Resetting to origin");
         await Git.ResetToOrigin();
@@ -111,11 +113,11 @@ public class VirtualRepo
         return OutPipe.LogMessage($"VirtualRepo ({_localPathWithinSandbox}): {message}");
     }
 
-    public FileInfo BuildAndDumpVdf(SteamUploadSku uploadSku, DirectoryInfo contentRoot, string description)
+    public FileInfo BuildAndDumpVdf(long appId, IEnumerable<SteamDepotUpload> depots, string description)
     {
         var buildVdfLocalPath = "build.vdf";
         Files.WriteToFile(buildVdfLocalPath,
-            ProgramSteamCmd.GenerateBuildVdf(uploadSku, contentRoot.FullName, description));
+            ProgramSteamCmd.GenerateBuildVdf(appId, depots, description));
 
         return new FileInfo(Path.Join(Files.GetCurrentDirectory(), buildVdfLocalPath));
     }

@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://csrcfrpi1oktc"]
+
+[ext_resource type="Script" uid="uid://d0e4iqkhmqpct" path="res://modules/ConfigEditor/ConfigInstanceTitleDisplay.cs" id="1_mknr7"]
+
+[node name="Control" type="VBoxContainer" unique_id=256448554]
+size_flags_vertical = 0
+script = ExtResource("1_mknr7")
+
+[node name="InstanceName" type="Label" parent="." unique_id=1196273909]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "ConfigType_Name"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1001943041]
+layout_mode = 2
+
+[node name="InstanceInfo" type="Label" parent="HBoxContainer" unique_id=532234981]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "ConfigType 1635400471"
+
+[node name="CopyIdButton" type="Button" parent="HBoxContainer" unique_id=593412797]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Copy Id"
+
+[node name="ClassInfo" type="Label" parent="." unique_id=620149960]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Vanilla"

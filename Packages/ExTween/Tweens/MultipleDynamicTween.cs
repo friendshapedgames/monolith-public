@@ -1,6 +1,6 @@
 ﻿using ExTween.Core;
 
-namespace ExTween;
+namespace ExTween.Tweens;
 
 public abstract class MultipleDynamicTween<T> : ITween where T : TweenCollection, ITween, new()
 {

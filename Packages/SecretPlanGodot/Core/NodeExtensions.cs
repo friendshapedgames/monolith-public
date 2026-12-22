@@ -164,4 +164,20 @@ public static class NodeExtensions
             node.GetParent().RemoveChild(node);
         }
     }
+
+    public static async Task WaitUntil(this Node node, Func<bool> condition)
+    {
+        if (!node.IsValidAndInsideTree())
+        {
+            LocalClient.Error("Could not use WaitUntil on a node that is outside the tree.");
+            return;
+        }
+        
+        var tree = node.GetTree();
+        
+        while (!condition())
+        {
+            await node.ToSignal(tree, SceneTree.SignalName.ProcessFrame);
+        }
+    }
 }

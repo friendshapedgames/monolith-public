@@ -281,13 +281,6 @@ public record Settings : SettingsBlob
 
     public event Action<string>? KeybindChanged;
 
-    public void InvokeLocaleChanged()
-    {
-        LocaleChanged?.Invoke();
-    }
-
-    public event Action? LocaleChanged;
-
     public void ChooseDefaultLocale(LocaleEnum localeEnum)
     {
         if (HasChosenLocale)

@@ -1,0 +1,23 @@
+[gd_scene load_steps=4 format=3 uid="uid://q1roqwl6wf6f"]
+
+[ext_resource type="Theme" uid="uid://di5wu2ydonwwf" path="res://modules/ConfigEditor/Scenes/ConfigEditorTheme.tres" id="1_e054h"]
+[ext_resource type="PackedScene" uid="uid://bnx8505pi6k64" path="res://modules/ConfigEditor/Scenes/QuickSearchController.tscn" id="2_e78gw"]
+[ext_resource type="Script" uid="uid://dln4l7e2f7dom" path="res://modules/ConfigEditor/StringSearchPopup.cs" id="2_n7bgo"]
+
+[node name="SearchStringPopup" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = ExtResource("1_e054h")
+script = ExtResource("2_n7bgo")
+
+[node name="QuickSearchController" parent="." instance=ExtResource("2_e78gw")]
+layout_mode = 1
+offset_top = -179.5
+offset_bottom = 179.5
+metadata/_edit_use_anchors_ = true

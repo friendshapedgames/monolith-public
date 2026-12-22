@@ -42,4 +42,20 @@ public class ProgramDotnet : ExternalProgram
     {
         await Run($"reference add {referencePath} --project .");
     }
+
+    public async Task Pack(string csprojPath)
+    {
+        await Run($"pack {csprojPath}");
+    }
+
+    /// <summary>
+    ///     Builds with an explicit configuration and MSBuild properties (-p:Key=Value). Arguments are passed individually,
+    ///     so property values may contain spaces.
+    /// </summary>
+    public async Task BuildProjectAtPath(string path, string configuration, IReadOnlyDictionary<string, string> properties)
+    {
+        var args = new List<string> { "build", path, "-c", configuration };
+        args.AddRange(properties.Select(property => $"-p:{property.Key}={property.Value}"));
+        await Run(args.ToArray());
+    }
 }

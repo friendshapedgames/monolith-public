@@ -37,7 +37,8 @@ public enum LocalizationTableIds
     settings__get_logs,
     settings__open_save_data,
     pause_menu__save_data__delete_everything__name,
-    settings__off
+    settings__off,
+    popup__close
 }
 
 public enum LocalizationRootTableEnum : System.UInt32

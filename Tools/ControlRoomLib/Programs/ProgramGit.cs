@@ -92,6 +92,29 @@ public class ProgramGit : ExternalProgram
         await Pull();
     }
 
+    /// <summary>
+    ///     Fetches tags from origin, then lists every tag name
+    /// </summary>
+    public async Task<List<string>> GetAllTags()
+    {
+        await Run("fetch --tags");
+        var output = await RunAndGetOutput("tag --list");
+        return output.Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).ToList();
+    }
+
+    /// <summary>
+    ///     Fetches tags, then checks out the given tag as a detached HEAD
+    /// </summary>
+    public async Task CheckoutTag(string tagName)
+    {
+        await Run("fetch --tags");
+        await Run($"checkout --detach tags/{tagName}");
+        if (!WasSuccessful())
+        {
+            throw new MissionFailedException($"Could not checkout tag {tagName}");
+        }
+    }
+
     public async Task MergeInLocalBranch(string otherBranchName)
     {
         await Run($"merge --no-edit {otherBranchName}");

@@ -5,7 +5,7 @@ using SecretPlanGodot.Core;
 
 namespace DATA_ASSEMBLY.DistributableConfig;
 
-[CustomEditor("res://FriendShapedPlugin/ConfigEditor/Scenes/LocStringFieldEditor.tscn")]
+[CustomEditor("res://modules/ConfigEditor/Scenes/LocStringFieldEditor.tscn")]
 public record struct LocalizedStringReference([property: JsonProperty("id")] uint Id)
 {
     [JsonIgnore]

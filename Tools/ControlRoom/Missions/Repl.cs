@@ -11,6 +11,8 @@ public class Repl : Mission
 
     public override async Task Run()
     {
+        Platform.IsRepl = true;
+        
         await OutPipe.LogMessage("Entered REPL mode");
 
         while (true)

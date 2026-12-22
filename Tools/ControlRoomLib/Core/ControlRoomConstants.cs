@@ -37,37 +37,46 @@ public static class ControlRoomConstants
             new SteamDepotInfo(3618031, BuildTarget.Windows),
             new SteamDepotInfo(3618032, BuildTarget.MacOsUniversal),
             new SteamDepotInfo(3618033, BuildTarget.Linux)
-        ]);
+        ],
+        []);
 
 
-    public static SteamBuildInfo DeskPotatoFullGame = new(5481150, 
-        "DeskPotato",
-        "deskpotato_main",
+    public static SteamBuildInfo TinyStandupFullGame = new(5481150,
+        "TinyStandup",
+        "tinystandup_main",
         MergeMainBehavior.AlwaysMergeMain,
         [
             new SteamDepotInfo(5481151, BuildTarget.Windows),
             new SteamDepotInfo(5481152, BuildTarget.MacOsUniversal),
             new SteamDepotInfo(5481153, BuildTarget.Linux)
+        ],
+        [
+            new SteamContentDlcInfo(
+                "./DLC/TinyStandup/SupporterPack",
+                "./SupporterPack",
+                new SteamDepotInfo(5575680, BuildTarget.PlatformAgnostic))
         ]);
 
-    public static SteamBuildInfo FlockAroundDemo = new(4211680, 
+    public static SteamBuildInfo FlockAroundDemo = new(4211680,
         "FlockAround",
         "flockaround_demo",
         MergeMainBehavior.NeverMergeMain,
         [
             new SteamDepotInfo(4211681, BuildTarget.Windows),
             new SteamDepotInfo(4211682, BuildTarget.MacOsUniversal)
-        ]);
+        ],
+        []);
 
     public static SteamBuildInfo FlockAroundPlaytest =
-        new(4131070, 
+        new(4131070,
             "FlockAround",
             "flockaround_playtest",
             MergeMainBehavior.AlwaysMergeMain,
             [
                 new SteamDepotInfo(4131071, BuildTarget.Windows),
                 new SteamDepotInfo(4131072, BuildTarget.MacOsUniversal)
-            ]);
+            ],
+            []);
 
 
     public static string CurrentLogFile
@@ -99,7 +108,7 @@ public static class ControlRoomConstants
                 case SteamAppType.Demo:
                 case SteamAppType.FullGame:
                 case SteamAppType.FullGameWithAdditionalBranch:
-                    return DeskPotatoFullGame;
+                    return TinyStandupFullGame;
             }
         }
 

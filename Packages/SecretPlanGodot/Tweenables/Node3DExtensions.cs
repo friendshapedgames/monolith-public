@@ -1,5 +1,6 @@
 ﻿using System.Diagnostics.Contracts;
 using ExTween;
+using ExTween.Tweens;
 using Godot;
 
 namespace SecretPlanGodot.Tweenables;

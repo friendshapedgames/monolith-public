@@ -105,7 +105,8 @@ public class CopyRepoCore : Mission
             ".gitignore",
             "controlroom",
             "ControlRoom.cmd",
-            "Directory.Build.props"
+            "Directory.Build.props",
+            "Directory.Build.targets"
         ];
 
         foreach (var filePath in exactFilesToCopy)
@@ -137,6 +138,8 @@ public class CopyRepoCore : Mission
             nameof(Echo),
             nameof(ListAllMissions),
             nameof(MissionVariablesEdit),
+            nameof(Module),
+            nameof(ModuleCopy),
             nameof(NewProject),
             nameof(PatchNotes),
             nameof(PruneBranches),

@@ -42,4 +42,19 @@ public static class GeneralUtilities
         setupDefault(instance);
         return instance;
     }
+    
+    public static string FormatNumber(long number)
+    {
+        if (number >= 100000000)
+        {
+            return (number / 1000000D).ToString("0.#") + "M";
+        }
+
+        if (number >= 100000)
+        {
+            return (number / 1000D).ToString("0.#") + "K";
+        }
+
+        return number.ToString("#,0");
+    }
 }

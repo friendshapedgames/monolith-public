@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <!-- Engine-free and platform-free on purpose: no Godot, no Steam. Platform adapters live in sibling packages. -->
+    <PropertyGroup>
+        <TargetFramework>net8.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+        <WarningsAsErrors>nullable</WarningsAsErrors>
+        <Company>Friend Shaped Games</Company>
+        <Product>Friend Shaped Games Multiplayer Library</Product>
+        <!-- Core's own messages (PeerId, and later Hello/Welcome/Chat) use the same [NetMessage] generator games do -->
+        <UseFriendShapedGenerators>true</UseFriendShapedGenerators>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <InternalsVisibleTo Include="FriendShapedMultiplayer.Tests"/>
+    </ItemGroup>
+
+</Project>

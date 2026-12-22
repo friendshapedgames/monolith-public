@@ -20,6 +20,7 @@ public static class ResourceReferenceUtilities
                     [".png"] = typeof(Texture2D),
                     [".bmp"] = typeof(Texture2D),
                     [".tga"] = typeof(Texture2D),
+                    [".svg"] = typeof(Texture2D),
                     [".ogg"] = typeof(AudioStreamOggVorbis),
                     [".wav"] = typeof(AudioStreamWav),
                     [".tscn"] = typeof(PackedScene)

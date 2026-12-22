@@ -1,12 +1,12 @@
 [gd_scene format=3 uid="uid://c3amdtedufkbw"]
 
 [ext_resource type="Script" uid="uid://tdf8x71crmpt" path="res://FriendShapedDistributable/GameCore.cs" id="1_5sg0h"]
-[ext_resource type="Script" uid="uid://b3bimesrd048y" path="res://FriendShapedPlugin/SceneRoot.cs" id="2_npajd"]
-[ext_resource type="PackedScene" uid="uid://2vb6wkr44f3q" path="res://FriendShapedDistributable/Scenes/PopupTree.tscn" id="2_p7hct"]
-[ext_resource type="PackedScene" uid="uid://sha6mudf5ann" path="res://FriendShapedDistributable/Scenes/DeveloperConsole.tscn" id="3_bwlye"]
+[ext_resource type="Script" uid="uid://b3bimesrd048y" path="res://modules/SceneManagement/SceneRoot.cs" id="2_npajd"]
+[ext_resource type="PackedScene" uid="uid://2vb6wkr44f3q" path="res://modules/Popups/Scenes/PopupTree.tscn" id="2_p7hct"]
+[ext_resource type="PackedScene" uid="uid://sha6mudf5ann" path="res://modules/Debugging/Scenes/DeveloperConsole.tscn" id="3_bwlye"]
 [ext_resource type="PackedScene" uid="uid://gwiykxquwkox" path="res://FriendShapedDistributable/Scenes/LoadingScene.tscn" id="4_juvwa"]
-[ext_resource type="Script" uid="uid://cknt4dn1xefxo" path="res://FriendShapedPlugin/FramerateDisplay.cs" id="6_lkeuc"]
-[ext_resource type="Script" uid="uid://crbm1wf3644pg" path="res://FriendShapedPlugin/ClientIdDisplay.cs" id="7_4ulig"]
+[ext_resource type="Script" uid="uid://cknt4dn1xefxo" path="res://modules/Debugging/FramerateDisplay.cs" id="6_lkeuc"]
+[ext_resource type="Script" uid="uid://crbm1wf3644pg" path="res://modules/Debugging/ClientIdDisplay.cs" id="7_4ulig"]
 
 [node name="Core" type="Node" unique_id=1180382485]
 script = ExtResource("1_5sg0h")

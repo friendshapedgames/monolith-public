@@ -1,6 +1,6 @@
-﻿using ExTween.Core;
+﻿using ExTween.Tweens;
 
-namespace ExTween;
+namespace ExTween.Core;
 
 public abstract class TweenCollection : ITween
 {

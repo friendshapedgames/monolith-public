@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <!-- Opus voice codec (Concentus: a pure C# port, no native libraries) for platforms without built-in voice -->
+    <PropertyGroup>
+        <TargetFramework>net8.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+        <WarningsAsErrors>nullable</WarningsAsErrors>
+        <Company>Friend Shaped Games</Company>
+        <Product>Friend Shaped Games Multiplayer Opus Voice</Product>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Concentus" Version="2.2.2"/>
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="$(FriendShapedMultiplayerDir)FriendShapedMultiplayer.csproj"/>
+    </ItemGroup>
+
+</Project>

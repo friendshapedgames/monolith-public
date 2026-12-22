@@ -12,6 +12,12 @@ public static class LocalClient
     private static bool? _isDev;
     private static string? _cachedUniqueId;
     private static Color? _cachedColor;
+    private static Preferences? _preferences;
+
+    /// <summary>
+    ///     This machine's key/value preferences, saved in <c>user://EditorPreferences.json</c>. See <see cref="Core.Preferences" />.
+    /// </summary>
+    public static Preferences Preferences => _preferences ??= new Preferences("user://EditorPreferences.json");
 
     public static bool IsModdingEnabled => _isModdingEnabled ??= HasCommandLineFlag("--enablemods");
 

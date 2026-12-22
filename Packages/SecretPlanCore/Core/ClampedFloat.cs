@@ -46,6 +46,16 @@ public struct ClampedFloat
     {
         return left with { Value = left.Value - right };
     }
+    
+    public static ClampedFloat operator *(ClampedFloat left, float right)
+    {
+        return left with { Value = left.Value * right };
+    }
+    
+    public static ClampedFloat operator /(ClampedFloat left, float right)
+    {
+        return left with { Value = left.Value / right };
+    }
 
     public float Value
     {

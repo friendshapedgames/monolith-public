@@ -41,4 +41,33 @@ public static class InputUtilities
             yield return actionName;
         }
     }
+
+    /// <summary>
+    ///     Sends the same press and release that Godot sends for one notch of a real mouse wheel.
+    /// </summary>
+    /// <param name="wheelButton">Which way the wheel turned</param>
+    /// <param name="source">The gesture that caused it, which decides the position and modifier keys</param>
+    /// <param name="viewport">The viewport that received the gesture</param>
+    public static void SendWheelNotch(MouseButton wheelButton, InputEventGesture source, Viewport viewport)
+    {
+        // Events reach nodes in viewport coordinates, but ParseInputEvent expects window coordinates
+        var windowPosition = viewport.GetFinalTransform() * source.Position;
+
+        foreach (var isPressed in new[] { true, false })
+        {
+            Input.ParseInputEvent(new InputEventMouseButton
+            {
+                ButtonIndex = wheelButton,
+                Pressed = isPressed,
+                Factor = 1f,
+                Position = windowPosition,
+                GlobalPosition = windowPosition,
+                WindowId = source.WindowId,
+                ShiftPressed = source.ShiftPressed,
+                CtrlPressed = source.CtrlPressed,
+                AltPressed = source.AltPressed,
+                MetaPressed = source.MetaPressed
+            });
+        }
+    }
 }

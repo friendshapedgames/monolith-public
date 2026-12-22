@@ -346,29 +346,11 @@ public class ConfigServer
 
         CacheInstanceId(clone);
 
-        return clone;
-    }
-
-    /// <summary>
-    ///     WARNING: SLOW!!
-    ///     This is only meant to be used in-editor when duplicating configs
-    /// </summary>
-    public Config? DuplicateUntyped(Config original)
-    {
-        var type = TypeFromId(original.InstanceInfo.TypeId);
-
-        if (type == null)
+        if (clone is IConfigWithOnDuplicate cloneWithOnDuplicate)
         {
-            return null;
+            cloneWithOnDuplicate.OnDuplicate();
         }
 
-        var clone = JsonHelpers.DeserializeSafe(original.Serialize(string.Empty).JsonContent, type) as Config;
-        if (clone == null)
-        {
-            return null;
-        }
-
-        clone.InstanceInfo = clone.InstanceInfo with { InstanceId = GenerateInstanceId() };
         return clone;
     }
 

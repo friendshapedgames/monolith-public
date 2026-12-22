@@ -1,4 +1,4 @@
-﻿namespace ExTween;
+﻿namespace ExTween.Tweens;
 
 public static class Ease
 {

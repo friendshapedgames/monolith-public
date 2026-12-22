@@ -11,4 +11,8 @@
 # Local Directory
 /Local
 
-.claude/worktrees
+# Local per-machine project settings overrides
+override.cfg
+
+# Rider's Godot plugin caches GDExtension docs (from `godot --doctool`) here
+**/.idea/**/doctool/

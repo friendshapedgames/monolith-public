@@ -17,6 +17,14 @@ public readonly struct BuildTarget
         return string.Format(BuildExeNameTemplate, gameName);
     }
 
+    public static BuildTarget PlatformAgnostic => new()
+    {
+        BuildExeNameTemplate = "{0}",
+        GodotBuildTemplateName = "none",
+        HumanReadableName = "Platform Agnostic",
+        ShortHandName = "none"
+    };
+
     public static BuildTarget MacOsUniversal =>
         new()
         {

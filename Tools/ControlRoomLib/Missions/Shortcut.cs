@@ -12,14 +12,27 @@ public class Shortcut : Mission
 
     public override async Task Run()
     {
-        var commandType = PositionalArgs.Get(0, "Command").ParseAsSpecificString("add", "remove", "list");
+        var commandType = PositionalArgs.Get(0, "Command").ParseAsSpecificString("add", "remove", "list", "get");
 
         if (commandType == "add")
         {
             var key = PositionalArgs.Get(1, "Key").ParseAsString();
             var value = PositionalArgs.Get(2, "Value").ParseAsString();
             Platform.SerializedState.Shortcuts[key] = value;
-            await OutPipe.LogMessage($"Added shortcut [{key}] = {value}");
+            if (Platform.IsShortcutValueRevealable(value))
+            {
+                await OutPipe.LogMessage($"Added shortcut [{key}] = {value}");
+            }
+            else
+            {
+                await OutPipe.LogMessage($"Added shortcut [{key}] (hidden)");
+            }
+        }
+
+        if (commandType == "get")
+        {
+            var key = PositionalArgs.Get(1, "Key").ParseAsString();
+            await OutPipe.LogMessage(Platform.Shortcut(key));
         }
         
         if (commandType == "remove")
@@ -39,7 +52,8 @@ public class Shortcut : Mission
         {
             foreach (var (existingKey, existingValue) in Platform.SerializedState.Shortcuts)
             {
-                await OutPipe.LogMessage($"[{existingKey}] = {existingValue}");
+                await OutPipe.LogMessage(
+                    $"[{existingKey}] = {Platform.ShortcutDisplayValue(existingKey, existingValue)}");
             }
         }
     }

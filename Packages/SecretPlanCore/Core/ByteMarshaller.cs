@@ -1,5 +1,4 @@
-﻿using System.Runtime.CompilerServices;
-using System.Runtime.InteropServices;
+﻿using System.Runtime.InteropServices;
 using System.Text;
 
 namespace SecretPlanCore.Core;
@@ -26,44 +25,5 @@ public static class ByteMarshaller
     public static bool HasDifference(byte[] newBytes, byte[] oldBytes)
     {
         return !newBytes.SequenceEqual(oldBytes);
-    }
-
-    public static void SetStringValue(ref FixedBytes256 buffer, string text)
-    {
-        Span<byte> span = buffer;
-        span.Clear();
-
-        Encoding.UTF8.GetBytes(text, span);
-    }
-
-    public static string GetStringValue(FixedBytes256 buffer)
-    {
-        ReadOnlySpan<byte> span = buffer;
-
-        var len = span.IndexOf((byte)0);
-        if (len < 0)
-        {
-            len = span.Length;
-        }
-
-        return Encoding.UTF8.GetString(span[..len]);
-    }
-
-    [InlineArray(256)]
-    public struct FixedBytes256
-    {
-        private byte _element0;
-        
-        public static implicit operator string(FixedBytes256 bytes)
-        {
-            return GetStringValue(bytes);
-        }
-        
-        public static implicit operator FixedBytes256(string str)
-        {
-            var buffer = new FixedBytes256();
-            SetStringValue(ref buffer, str);
-            return buffer;
-        }
     }
 }

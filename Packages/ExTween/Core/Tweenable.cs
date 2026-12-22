@@ -1,7 +1,7 @@
 ﻿using System.Diagnostics.Contracts;
 using ExTween.Tweens;
 
-namespace ExTween;
+namespace ExTween.Core;
 
 public interface ITweenable
 {

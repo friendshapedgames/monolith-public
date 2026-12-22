@@ -1,6 +1,6 @@
 ﻿using ExTween.Core;
 
-namespace ExTween;
+namespace ExTween.Tweens;
 
 public class Tween<T> : ITween, IValueTween
 {

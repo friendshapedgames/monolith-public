@@ -1,0 +1,108 @@
+[gd_scene format=3 uid="uid://dpd383iehpoy4"]
+
+[ext_resource type="Script" uid="uid://7eyr68k7wqas" path="res://modules/ConfigEditor/ConfigEditor.cs" id="1_frejv"]
+[ext_resource type="PackedScene" uid="uid://dsra8lc0jxt5k" path="res://modules/ConfigEditor/Scenes/ConfigInstancePane.tscn" id="1_rv0vl"]
+[ext_resource type="Theme" uid="uid://di5wu2ydonwwf" path="res://modules/ConfigEditor/Scenes/ConfigEditorTheme.tres" id="1_y7ui5"]
+[ext_resource type="Script" uid="uid://iy2gtbj66pay" path="res://modules/ConfigEditor/OnlyScrollOnShift.cs" id="3_1bhda"]
+
+[node name="ConfigEditor" type="Control" unique_id=1210693703]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_y7ui5")
+script = ExtResource("1_frejv")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1080338702]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0885599, 0.0885599, 0.0885599, 1)
+
+[node name="Stack" type="VBoxContainer" parent="." unique_id=1853615472]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Scroll" type="ScrollContainer" parent="Stack" unique_id=422291590]
+layout_mode = 2
+size_flags_vertical = 3
+script = ExtResource("3_1bhda")
+
+[node name="MainContainer" type="HBoxContainer" parent="Stack/Scroll" unique_id=895264200]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Panes" type="HBoxContainer" parent="Stack/Scroll/MainContainer" unique_id=1848503139]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ConfigInstancePane" parent="Stack/Scroll/MainContainer/Panes" unique_id=483238266 instance=ExtResource("1_rv0vl")]
+layout_mode = 2
+
+[node name="Margin" type="MarginContainer" parent="Stack/Scroll/MainContainer" unique_id=2068143112]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_right = 8
+
+[node name="Stack" type="VBoxContainer" parent="Stack/Scroll/MainContainer/Margin" unique_id=1543080367]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+alignment = 1
+
+[node name="OpenButton" type="Button" parent="Stack/Scroll/MainContainer/Margin/Stack" unique_id=1540639022]
+custom_minimum_size = Vector2(100, 96)
+layout_mode = 2
+size_flags_vertical = 0
+text = "Open"
+
+[node name="NewButton" type="Button" parent="Stack/Scroll/MainContainer/Margin/Stack" unique_id=1188475863]
+custom_minimum_size = Vector2(100, 96)
+layout_mode = 2
+size_flags_vertical = 0
+text = "New"
+
+[node name="SearchButton" type="Button" parent="Stack/Scroll/MainContainer/Margin/Stack" unique_id=702537377]
+custom_minimum_size = Vector2(100, 96)
+layout_mode = 2
+size_flags_vertical = 0
+text = "Search Ids"
+
+[node name="RunButton" type="Button" parent="Stack/Scroll/MainContainer/Margin/Stack" unique_id=871558146]
+custom_minimum_size = Vector2(100, 96)
+layout_mode = 2
+size_flags_vertical = 0
+text = "Run"
+
+[node name="Control" type="HBoxContainer" parent="Stack" unique_id=1467415102]
+layout_mode = 2
+alignment = 2
+
+[node name="ZoomOut" type="Button" parent="Stack/Control" unique_id=1474281664]
+custom_minimum_size = Vector2(64, 32)
+layout_mode = 2
+text = "-"
+
+[node name="Label" type="Label" parent="Stack/Control" unique_id=1704838011]
+layout_mode = 2
+text = "🔎"
+
+[node name="ZoomLevel" type="Label" parent="Stack/Control" unique_id=1119368251]
+layout_mode = 2
+text = "x1"
+
+[node name="ZoomIn" type="Button" parent="Stack/Control" unique_id=183929003]
+custom_minimum_size = Vector2(64, 32)
+layout_mode = 2
+text = "+"

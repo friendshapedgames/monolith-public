@@ -4,6 +4,8 @@ using SecretPlanGodot.Configuration;
 
 namespace SecretPlanGodot.Core;
 
+// The old (pre-modules) path, for games that haven't pulled the ConfigEditor module. The module looks this type up
+// itself, at res://modules/ConfigEditor/, so this attribute goes once no game uses the old layout.
 [CustomEditor("res://FriendShapedPlugin/ConfigEditor/Scenes/ColorEditor.tscn")]
 public record struct SerializedColorRgba(
     [property: JsonProperty("red")] float Red,
